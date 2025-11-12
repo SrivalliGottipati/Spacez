@@ -23,11 +23,17 @@ class _CouponCardState extends State<CouponCard> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final scale = (screenWidth / 390).clamp(0.85, 1.2); // for small & large screens
+
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      margin: EdgeInsets.symmetric(
+        horizontal: 16 * scale,
+        vertical: 10 * scale,
+      ),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(10 * scale),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0D000000),
@@ -36,27 +42,25 @@ class _CouponCardState extends State<CouponCard> {
           ),
         ],
       ),
-      // Ensures both sides have equal height
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // LEFT: PRICE RIBBON
             ClipRRect(
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(10),
-                bottomLeft: Radius.circular(10),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(10 * scale),
+                bottomLeft: Radius.circular(10 * scale),
               ),
               child: Stack(
                 children: [
-                  // Full height color fill
                   Container(
-                    width: 72,
+                    width: screenWidth * 0.18,
                     color: const Color(0xFFB45C2F),
                   ),
-                  // Dotted perforation
                   Positioned(
-                    left: 72,
+                    right: 0,
+                    left: 65,
                     top: 0,
                     bottom: 0,
                     child: CustomPaint(
@@ -64,7 +68,6 @@ class _CouponCardState extends State<CouponCard> {
                       painter: _PerforationPainter(),
                     ),
                   ),
-                  // Rotated price text
                   Positioned.fill(
                     child: Center(
                       child: RotatedBox(
@@ -73,10 +76,10 @@ class _CouponCardState extends State<CouponCard> {
                           fit: BoxFit.scaleDown,
                           child: Text(
                             widget.price,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w700,
-                              fontSize: 22,
+                              fontSize: 22 * scale,
                               letterSpacing: 0.8,
                             ),
                           ),
@@ -92,7 +95,12 @@ class _CouponCardState extends State<CouponCard> {
             Expanded(
               child: Container(
                 color: const Color(0xFFFFF9F5),
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                padding: EdgeInsets.fromLTRB(
+                  16 * scale,
+                  14 * scale,
+                  16 * scale,
+                  14 * scale,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -100,30 +108,33 @@ class _CouponCardState extends State<CouponCard> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          widget.title,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16,
-                            color: Colors.black87,
+                        Flexible(
+                          child: Text(
+                            widget.title,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 16 * scale,
+                              color: Colors.black87,
+                            ),
                           ),
                         ),
                         InkWell(
                           onTap: widget.onApply,
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
-                            children: const [
+                            children: [
                               Icon(
                                 Icons.local_offer_outlined,
-                                color: Color(0xFFB45C2F),
-                                size: 18,
+                                color: const Color(0xFFB45C2F),
+                                size: 18 * scale,
                               ),
-                              SizedBox(width: 4),
+                              SizedBox(width: 4 * scale),
                               Text(
                                 "Apply",
                                 style: TextStyle(
-                                  color: Color(0xFFB45C2F),
+                                  color: const Color(0xFFB45C2F),
                                   fontWeight: FontWeight.w600,
+                                  fontSize: 14 * scale,
                                 ),
                               ),
                             ],
@@ -131,7 +142,7 @@ class _CouponCardState extends State<CouponCard> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                    SizedBox(height: 6 * scale),
 
                     // Description (expandable)
                     Text(
@@ -140,20 +151,20 @@ class _CouponCardState extends State<CouponCard> {
                       overflow: _expanded
                           ? TextOverflow.visible
                           : TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        color: Color(0xFF555555),
+                      style: TextStyle(
+                        fontSize: 13.5 * scale,
+                        color: const Color(0xFF555555),
                         height: 1.4,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10 * scale),
 
                     Divider(
                       color: Colors.grey.shade300,
                       height: 1,
                       thickness: 1,
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10 * scale),
 
                     GestureDetector(
                       onTap: () => setState(() {
@@ -161,11 +172,11 @@ class _CouponCardState extends State<CouponCard> {
                       }),
                       child: Text(
                         _expanded ? 'Read less' : 'Read more',
-                        style: const TextStyle(
-                          fontSize: 13.5,
+                        style: TextStyle(
+                          fontSize: 13.5 * scale,
                           fontWeight: FontWeight.w600,
                           decoration: TextDecoration.underline,
-                          color: Color(0xFF555555),
+                          color: const Color(0xFF555555),
                         ),
                       ),
                     ),

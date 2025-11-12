@@ -19,53 +19,58 @@ class CouponsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final scale = (screenWidth / 390).clamp(0.85, 1.2);
+
     return Scaffold(
       backgroundColor: AppTheme.pageBg,
 
-      // AppBar with bigger logo and trailing burger icon
+      // AppBar with logo and burger menu
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0.8,
         centerTitle: false,
-        leadingWidth: 120,
+        leadingWidth: 130 * scale,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 16.0),
+          padding: EdgeInsets.only(left: 16.0 * scale),
           child: Image.asset(
             'assets/logo.png',
-            height: 40, // increased size
+            height: 40 * scale,
             fit: BoxFit.contain,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.menu, color: Colors.black87, size: 26),
+            icon: Icon(Icons.menu, color: Colors.black87, size: 26 * scale),
             onPressed: () => _showSnack(context, "Menu tapped!"),
           ),
-          const SizedBox(width: 6),
+          SizedBox(width: 6 * scale),
         ],
       ),
 
       body: Stack(
         children: [
           ListView(
-            padding: const EdgeInsets.only(bottom: 160),
+            padding: EdgeInsets.only(bottom: 160 * scale),
             children: [
-              // Back arrow + "Coupons" title below AppBar
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.arrow_back),
-                  ),
-                  const Text(
-                    "Coupons",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+              Padding(
+                padding: EdgeInsets.fromLTRB(8 * scale, 10 * scale, 8 * scale, 10 * scale),
+                child: Row(
+                  children: [
+                    IconButton(
+                      onPressed: () {},
+                      icon: Icon(Icons.arrow_back, size: 24 * scale),
                     ),
-                  ),
-                ],
+                    Text(
+                      "Coupons",
+                      style: TextStyle(
+                        fontSize: 18 * scale,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ],
+                ),
               ),
 
               // Coupon cards
@@ -84,12 +89,12 @@ class CouponsPage extends StatelessWidget {
                 onApply: () => _showSnack(context, 'Coupon applied successfully!'),
               ),
 
-              const Padding(
-                padding: EdgeInsets.only(left: 22.0, top: 12, bottom: 6),
+              Padding(
+                padding: EdgeInsets.only(left: 22.0 * scale, top: 12 * scale, bottom: 6 * scale),
                 child: Text(
                   'Payment offers:',
                   style: TextStyle(
-                    fontSize: 15,
+                    fontSize: 15 * scale,
                     fontWeight: FontWeight.w600,
                     color: Colors.black87,
                   ),
@@ -106,7 +111,7 @@ class CouponsPage extends StatelessWidget {
             ],
           ),
 
-          // ✅ Reward banner above the bottom bar
+          // Reward banner
           Positioned(
             left: 0,
             right: 0,
@@ -119,9 +124,9 @@ class CouponsPage extends StatelessWidget {
         ],
       ),
 
-      // ✅ Bottom sticky booking summary bar
+      // Bottom sticky summary bar
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: EdgeInsets.symmetric(horizontal: 14 * scale, vertical: 10 * scale),
         decoration: const BoxDecoration(
           color: Colors.white,
           border: Border(top: BorderSide(color: Color(0x12000000))),
@@ -136,35 +141,35 @@ class CouponsPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      children: const [
+                      children: [
                         Text(
                           '₹19,500',
                           style: TextStyle(
                             decoration: TextDecoration.lineThrough,
                             color: Colors.black54,
-                            fontSize: 13,
+                            fontSize: 13 * scale,
                           ),
                         ),
-                        SizedBox(width: 8),
+                        SizedBox(width: 8 * scale),
                         Text(
                           '₹16,000',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 16 * scale,
                             fontWeight: FontWeight.w800,
                             color: Colors.black87,
                           ),
                         ),
-                        SizedBox(width: 6),
+                        SizedBox(width: 6 * scale),
                         Text(
                           'for 2 nights',
-                          style: TextStyle(fontSize: 12, color: Colors.black54),
+                          style: TextStyle(fontSize: 12 * scale, color: Colors.black54),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
-                    const Text(
+                    SizedBox(height: 6 * scale),
+                    Text(
                       '24 Apr - 26 Apr | 8 guests',
-                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                      style: TextStyle(fontSize: 12 * scale, color: Colors.black54),
                     ),
                   ],
                 ),
@@ -173,14 +178,14 @@ class CouponsPage extends StatelessWidget {
                 onPressed: () => _showSnack(context, 'Reserved successfully!'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.brandBrown,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: EdgeInsets.symmetric(horizontal: 20 * scale, vertical: 12 * scale),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(8 * scale),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Reserve',
-                  style: TextStyle(fontSize: 15, color: Colors.white),
+                  style: TextStyle(fontSize: 15 * scale, color: Colors.white),
                 ),
               ),
             ],
